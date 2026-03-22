@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Биография – Петко Каравелов</title>
+    <style>
+        :root {
+            --parchment: #fdf5e6;
+            --accent: #8b4513;
+            --success: #2e7d32;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #d2b48c;
+            margin: 0;
+            padding: 20px;
+            font-size: 30px;
+            color: #2b1d0e;
+        }
+
+        .worksheet {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--parchment);
+            padding: 40px;
+            border: 3px solid var(--accent);
+            box-shadow: 15px 15px 30px rgba(0,0,0,0.4);
+            border-radius: 10px;
+        }
+
+        .header-banner {
+            width: 100%;
+            height: auto;
+            border-bottom: 4px double var(--accent);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--accent);
+            font-size: 2.2em;
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--accent);
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active { 
+            background: var(--success); 
+            transform: scale(1.05); 
+        }
+
+        .content-section { 
+            display: none; 
+        }
+        
+        .content-section.active { 
+            display: block; 
+        }
+
+        .task-box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 10px solid var(--accent);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .instruction-box {
+            background: #fff3cd;
+            border-left: 8px solid #ff9800;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            font-size: 28px;
+        }
+
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(139, 69, 19, 0.1);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            justify-content: center;
+            border: 2px dashed var(--accent);
+        }
+
+        .draggable {
+            background: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: grab;
+            box-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+
+        .draggable:active {
+            cursor: grabbing;
+        }
+
+        .bio-container { 
+            position: relative; 
+            line-height: 1.8; 
+            font-size: 28px;
+        }
+        
+        .bio-img { 
+            float: right; 
+            width: 400px; 
+            margin: 20px; 
+            border: 5px solid white; 
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1); 
+        }
+
+        .drop-zone {
+            display: inline-flex;
+            min-width: 120px;
+            min-height: 50px;
+            border-bottom: 3px solid var(--accent);
+            background: rgba(255, 255, 255, 0.8);
+            justify-content: center;
+            align-items: center;
+            margin: 0 5px;
+            vertical-align: middle;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .drop-zone.correct { 
+            color: var(--success); 
+            border-bottom: none; 
+            background: transparent; 
+            font-size: 1.2em; 
+        }
+
+        .curiosity-card {
+            display: none;
+            background: #e8f5e9;
+            border: 3px solid var(--success);
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 10px;
+            animation: fadeIn 0.5s;
+            font-size: 28px;
+        }
+
+        .section-title {
+            color: var(--accent);
+            font-size: 1.3em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+
+        .timeline {
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-left: 8px solid var(--accent);
+            border-radius: 5px;
+            font-size: 26px;
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.2em;
+        }
+
+        /* ГАЛЕРИЯ СЪС СНИМКИ */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 10px 10px 30px 10px;
+            border: 1px solid #ddd;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+            transform: rotate(-1.5deg);
+            transition: 0.3s;
+        }
+
+        .photo-frame:nth-child(even) { 
+            transform: rotate(2deg); 
+        }
+        
+        .photo-frame:hover { 
+            transform: rotate(0deg) scale(1.05); 
+            z-index: 5; 
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 150px;
+            background: #e9e0d2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            text-align: center;
+            padding: 10px;
+            color: #555;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .photo-caption {
+            text-align: center;
+            margin-top: 10px;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 22px;
+            color: var(--accent);
+        }
+
+        @keyframes fadeIn { 
+            from { opacity: 0; } 
+            to { opacity: 1; } 
+        }
+    </style>
+</head>
+<body>
+
+<div class="worksheet">
+    <img src="sofia.jpg" alt="Петко Каравелов" class="header-banner">
+    <h1>55. СУ „Петко Каравелов" – 147 години знание</h1>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('n1')">Родолюбец</button>
+        <button class="tab-btn" onclick="openTab('n2')">Държавник</button>
+        <button class="tab-btn" onclick="openTab('n3')">Предизвикателство</button>
+	<button class="tab-btn" onclick="openTab('bio')">Биография</button>
+	
+	<b>
+        <button class="tab-btn" onclick="openTab('sofia1')">Маршрут 1</button>
+        <button class="tab-btn" onclick="openTab('sofia2')">Маршрут 2</button>
+        <button class="tab-btn" onclick="openTab('sofia3')">Маршрут 3</button>
+        <button class="tab-btn" onclick="openTab('treasure')">Софийско съкровище</button></b><br>
+        
+    </div>
+
+    <div id="n1" class="content-section active">
+        <div class="instruction-box">
+            <b>📖 Как работи KUBO Math:</b><br>
+            1️⃣ Прочети задачата и <b> я реши на листче</b><br>
+            2️⃣ Подреди физическите KUBO TAGTILES плочки като пъзел<br>
+            3️⃣ Сканирай с KUBO робота – той ще провери дали решението е вярно<br>
+            4️⃣ Ако очите светнат 🟢 зелено → отговорът е верен! Сложи го в полето тук!
+        </div>
+        
+        <div class="word-bank" id="bank-n1"></div>
+        
+        <div class="task-box">
+            <span><b>1. Семейство Каравелови:</b> Стойчо и Неделя имат 4 момчета (Любен, Христо, Петко и Рали) и 3 момичета (Рада, Велика и Мария). Колко деца имат общо семейство Каравелови?<br>
+            <i>Реши на листче, после провери с KUBO.</i></span>
+            <div class="drop-zone" data-ans="7"></div>
+        </div>
+        
+        <div class="task-box">
+            <span><b>2. Книгите от Москва:</b> Петко Каравелов получава от Москва 4 кутии с книги за училищата. Във всяка кутия има по 5 книги. Колко книги получава Петко Каравелов общо?<br>
+            <i>Изчисли сам, после провери.</i></span>
+            <div class="drop-zone" data-ans="20"></div>
+        </div>
+        
+        <div class="task-box">
+            <span><b>3. Новите училища в София:</b> След Освобождението се строят 6 нови училища в София. Във всяко училище има по 6 класни стаи. Колко класни стаи имат всички училища заедно?<br>
+            <i>Реши задачата, после провери с KUBO.</i></span>
+            <div class="drop-zone" data-ans="36"></div>
+        </div>
+        
+        <div class="task-box">
+            <span><b>4. Депутатите в залата:</b> В залата на Народното събрание има 5 реда със столове. На всеки ред седят по 5 депутати. Колко депутати седят общо в залата?<br>
+            <i>Реши и провери с KUBO.</i></span>
+            <div class="drop-zone" data-ans="25"></div>
+        </div>
+        
+        <div class="task-box">
+            <span><b>5. Речите на Петко Каравелов:</b> Петко Каравелов говори в парламента 6 дни. Всеки ден говори по 5 часа. Колко часа е говорил общо?<br>
+            <i>Изчисли: 6 × 5 = ?</i></span>
+            <div class="drop-zone" data-ans="30"></div>
+        </div>
+        
+        <div class="curiosity-card" id="fact-n1">
+            <b>💡 Знаеш ли, че…:</b> Петко Каравелов е роден в Копривщица. Той участва в създаването на Търновската конституция, която поставя основите на българската държава.
+Хората го помнят като честен и справедлив държавник, който е работил за доброто на България.
+        </div>
+    </div>
+
+    <div id="n2" class="content-section">
+        <div class="instruction-box">
+            <b>🎯 Ниво 2 – по-трудни задачи:</b><br>
+            ⚠️ Внимание!
+В тази задача има умножение и събиране.
+👉 Първо реши умножението, а след това събирането.
+Не бързай – мисли и ги реши стъпка по стъпка с KUBO!
+        </div>
+        
+        <div class="word-bank" id="bank-n2"></div>
+        
+        <div class="task-box">
+            <span><b>1. Дарените книги за училищата:</b> Петко Каравелов дарява на училищата 5 маси. На всяка маса има по 6 книги. После добавя още 5 отделни книги. Колко книги дарява общо?<br>
+            <i>Реши сам на листче, после провери: 5 × 6 + 5 = ?</i></span>
+            <div class="drop-zone" data-ans="35"></div>
+        </div>
+        
+        <div class="task-box">
+            <span><b>2. Образователната реформа:</b> Имаше 6 града с по 5 училища във всеки град. Затвориха 5 стари училища в цялата страна. Колко училища останаха да работят?<br>
+            <i>Първо изчисли: 6 × 5 − 5 = ?</i></span>
+            <div class="drop-zone" data-ans="25"></div>
+        </div>
+        
+        <div class="task-box">
+            <span><b>3. Парламентът след изборите:</b> В парламента имаше 6 групи депутати с по 5 депутати във всяка група. След изборите пристигнаха още 6 нови депутати. Колко депутати стана общо в парламента?<br>
+            <i>Напиши решението, после провери: 6 × 5 + 6 = ?</i></span>
+            <div class="drop-zone" data-ans="36"></div>
+        </div>
+        
+        <div class="task-box">
+            <span><b>4. Служителите във финансовото министерство:</b> В 5 отдела на министерството работят по 6 служители във всеки отдел. От работа напускат 6 души. Колко служители останаха да работят?<br>
+            <i>Реши задачата: 5 × 6 − 6 = ?</i></span>
+            <div class="drop-zone" data-ans="24"></div>
+        </div>
+        
+        <div class="task-box">
+            <span><b>5. Дъщерите на Петко Каравелов:</b> Петко Каравелов и съпругата му Екатерина имат 3 дъщери: Рада, Виола и Лора. Малката Рада умира на 2 години от скарлатина. Колко дъщери израстват?<br>
+            <i>Изчисли: 3 − 1 = ?</i></span>
+            <div class="drop-zone" data-ans="2"></div>
+        </div>
+        
+        <div class="curiosity-card" id="fact-n2">
+            <b>🏛️ История на училището:</b> Нашето 55. СУ е основано през 1879 г. – точно същата година, в която е приета Търновската конституция! Петко Каравелов е бил един от нейните главни автори и защитници.
+        </div>
+    </div>
+
+    <div id="n3" class="content-section">
+        <div class="instruction-box">
+            <b>🎯 Предизвикателство – сам измисляш решението!</b><br>
+            <b>Първо реши задачата на листче</b>, после измисли своя начин да подредиш KUBO TAGTILES плочките и да стигнеш до правилния отговор!
+        </div>
+        <div class="photo-gallery">
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="kubo.jpg" alt="Kubo">
+                    Kubo
+                </div>
+                <div class="photo-caption">Kubo</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="kubo math.jpg" alt="Kubo math">
+                    Kubo Math
+                </div>
+                <div class="photo-caption">Kubo Math</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="Kubo_1.jpg" alt="Kubo">
+                    Kubo мисии
+                </div>
+                <div class="photo-caption">Kubo мисии</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="map.jpg" alt="map">
+                    map"
+                </div>
+                <div class="photo-caption">Kubo в действие</div>
+            </div>
+        </div>
+        <div class="word-bank" id="bank-n3"></div>
+        
+        <div class="task-box">
+            <span><b>1. Студентите в Московския университет:</b> В Московския университет 6 различни факултета приемат нови студенти. Всеки факултет приема по 5 нови студенти. Колко нови студенти са приети общо в университета?<br>
+            <i>Реши сам, после подреди TAGTILES  плочките по твой начин: ? × ? = ?</i></span>
+            <div class="drop-zone" data-ans="30"></div>
+        </div>
+        
+        <div class="task-box">
+            <span><b>2. Пъти министър-председател:</b> Петко Каравелов е бил 4 пъти министър-председател на България. Всеки път е бил и министър на финансите. Колко пъти общо е заемал тези две длъжности?<br>
+            <i>Измисли как да стигнеш до отговора: ? + ? = ?</i></span>
+            <div class="drop-zone" data-ans="8"></div>
+        </div>
+        
+        <div class="task-box">
+            <span><b>3. Годините на основаването на училището:</b> 55. СУ е основано през 1879 г. През 2026 г. училището празнува годишнина. Колко години навършва училището?<br>
+            <i>Намери правилния начин: 2026 − 1879 = ?</i></span>
+            <div class="drop-zone" data-ans="147"></div>
+        </div>
+        
+        <div class="task-box">
+            <span><b>4. Творческа задача:</b> Намери поне 3 различни начина да стигнеш до числото 24 с умножение! Кои са всички възможности?<br>
+            <i>Примери: 4 × 6 = 24, 3 × 8 = 24, 2 × 12 = 24, 6 × 4 = 24... Кои още можеш да намериш?</i></span>
+            <div class="drop-zone" data-ans="24"></div>
+        </div>
+        
+        <div class="task-box">
+            <span><b>5. Възрастта на Петко Каравелов при основаването на училището:</b> Петко Каравелов е роден през 1843 г. 55. СУ е основано през 1879 г. На колко години е бил Петко Каравелов, когато е основано училището?<br>
+            <i>Реши със изваждане: 1879 − 1843 = ?</i></span>
+            <div class="drop-zone" data-ans="36"></div>
+        </div>
+        
+        <div class="curiosity-card" id="fact-n3">
+            <b>⚖️ Любопитно:</b> Петко Каравелов е бил цели 4 пъти министър-председател на България! Според финансиста Атанас Буров, Петко Каравелов е единственият български политик, който не е откраднал дори и стотинка от държавната хазна!
+        </div>
+    </div>
+
+    <div id="sofia1" class="content-section">
+        <div class="instruction-box">
+            <b>🏛️ Софийско съкровище – Маршрут 1: Сърцето на София</b><br>
+            Открий отговорите на въпросите за най-красивите места на столицата!
+        </div>
+
+        <div class="photo-gallery">
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="aleksandar_nevski.jpg" alt="Александър Невски">
+                    Александър Невски
+                </div>
+                <div class="photo-caption">Златните куполи</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="narodno_sabranie.jpg" alt="Народно събрание">
+                    Народно събрание
+                </div>
+                <div class="photo-caption">Сградата на парламента</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="car_osvoboditel.jpg" alt="Цар Освободител">
+                    Цар Освободител
+                </div>
+                <div class="photo-caption">Паметникът на царя</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="sofiiski_universitet.jpg" alt="СУ Св. Климент Охридски">
+                    СУ "Св. Климент Охридски"
+                </div>
+                <div class="photo-caption">Храмът на науката</div>
+            </div>
+        </div>
+
+        <div class="word-bank" id="bank-sofia1"></div>
+
+        <div class="task-box">
+            <span><b>1. Кога е завършен храм "Ал. Невски"?</b></span>
+            <div class="drop-zone" data-ans="1912"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>2. Кой е архитектът на Народното събрание?</b></span>
+            <div class="drop-zone" data-ans="Константин Йованович"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>3. Какво се пази в криптата на храма?</b></span>
+            <div class="drop-zone" data-ans="икони"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>4. Как се казват двете статуи пред СУ?</b></span>
+            <div class="drop-zone" data-ans="Евлоги и Христо Георгиеви"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>5. Коя е годината на основаване на университета?</b></span>
+            <div class="drop-zone" data-ans="1888"></div>
+        </div>
+
+        <div class="curiosity-card" id="fact-sofia1">
+            <b>🏛️ Знаете ли, че...</b> Храм-паметник "Александър Невски" е построен в памет на 200 000 руски, украински, беларуски и български войници, загинали за освобождението на България през Руско-турската война 1877–1878 г.
+        </div>
+    </div>
+
+    <div id="sofia2" class="content-section">
+        <div class="instruction-box">
+            <b>🏛️ Софийско съкровище – Маршрут 2: Древната Сердика</b><br>
+            Пътешествай във времето до римския град Сердика!
+        </div>
+
+        <div class="photo-gallery">
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="rotonda_sv_georgi.jpg" alt="Ротонда Св. Георги">
+                    Ротонда Св. Георги
+                </div>
+                <div class="photo-caption">Ротонда св. Георги</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="rimski_razkopki.jpg" alt="Римски разкопки">
+                    Римски разкопки
+                </div>
+                <div class="photo-caption">Улиците на Сердика</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="arheologicheski_muzei.jpg" alt="Археологически музей">
+                    Археологически музей
+                </div>
+                <div class="photo-caption">Съкровищата на историята</div>
+            </div>
+        </div>
+
+        <div class="word-bank" id="bank-sofia2"></div>
+
+        <div class="task-box">
+            <span><b>1. От кой век е Ротондата "Св. Георги"?</b></span>
+            <div class="drop-zone" data-ans="4-ти"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>2. Как се е наричала София през римско време?</b></span>
+            <div class="drop-zone" data-ans="Сердика"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>3. Какво е било предназначението на сградата на Археологическия музей през османския период?</b></span>
+            <div class="drop-zone" data-ans="Джамия"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>4. Какво се пази под стъклените плочи около Ротондата?</b></span>
+            <div class="drop-zone" data-ans="Римски останки"></div>
+        </div>
+
+        <div class="curiosity-card" id="fact-sofia2">
+            <b>🏛️ Знаете ли, че...</b> Император Константин Велики казал за Сердика: "Сердика е моя Рим!" Градът е бил един от най-важните в Римската империя.
+        </div>
+    </div>
+
+    <div id="sofia3" class="content-section">
+        <div class="instruction-box">
+            <b>🏛️ Софийско съкровище – Маршрут 3: Културното наследство</b><br>
+            Открий символите на София от различни епохи!
+        </div>
+
+        <div class="photo-gallery">
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="naroden_teatar.jpg" alt="Народен театър">
+                    Народен театър
+                </div>
+                <div class="photo-caption">Иван Вазов</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="centralna_banya.jpg" alt="Централна баня">
+                    Централна баня
+                </div>
+                <div class="photo-caption">Минералната вода</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="banya_bashi_dzhamiya.jpg" alt="Баня баши джамия">
+                    Баня баши джамия
+                </div>
+                <div class="photo-caption">Баня Баши джамия</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="sv_nedelya.jpg" alt="Църква Св. Неделя">
+                    Църква "Св. Неделя"
+                </div>
+                <div class="photo-caption">Катедрала „Света Неделя“</div>
+            </div>
+        </div>
+
+        <div class="word-bank" id="bank-sofia3"></div>
+
+        <div class="task-box">
+            <span><b>1. Коя година е построена Баня баши джамия?</b></span>
+            <div class="drop-zone" data-ans="1566"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>2. Колко градуса е минералната вода пред централната баня?</b></span>
+            <div class="drop-zone" data-ans="46"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>3. Коя година е атентатът в "Св. Неделя"?</b></span>
+            <div class="drop-zone" data-ans="1925"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>4. Кой е архитектът на централната минерална баня?</b></span>
+            <div class="drop-zone" data-ans="Петко Момчилов"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>5. В коя година София става столица на България?</b></span>
+            <div class="drop-zone" data-ans="1879"></div>
+        </div>
+
+        <div class="curiosity-card" id="fact-sofia3">
+            <b>🎊 Честит празник!</b><br>
+            София е избрана за столица през 1879 г. – същата година, когато е основано нашето 55. СУ "Петко Каравелов"! Градът и училището растат заедно вече 147 години!
+        </div>
+    </div>
+
+    <div id="treasure" class="content-section">
+        <div class="instruction-box">
+            <b>🗺️ Великото търсене на софийското съкровище</b><br>
+            Открий отговорите на 40 въпроса за най-красивите места на столицата!<br>
+            Влачи правилните отговори от банката по-долу.
+        </div>
+	<div class="photo-gallery">
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="aleksandar_nevski.jpg" alt="Александър Невски">
+                    Александър Невски
+                </div>
+                <div class="photo-caption">Златните куполи</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="narodno_sabranie.jpg" alt="Народно събрание">
+                    Народно събрание
+                </div>
+                <div class="photo-caption">Сградата на парламента</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="car_osvoboditel.jpg" alt="Цар Освободител">
+                    Цар Освободител
+                </div>
+                <div class="photo-caption">Паметникът на царя</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="sofiiski_universitet.jpg" alt="СУ Св. Климент Охридски">
+                    СУ "Св. Климент Охридски"
+                </div>
+                <div class="photo-caption">Храмът на науката</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Маршрут 1: Сърцето на София</h2>
+        
+        <div class="word-bank" id="bank-treasure1"></div>
+
+        <div class="task-box">
+            <span><b>Храм "Александър Невски"</b><br>1. Кога е завършен храмът?</span>
+            <div class="drop-zone" data-ans="1912"></div>
+        </div>
+
+        <div class="task-box">
+            <span>2. Какво тежи повече – най-големият камбанен звън или най-големият купол?</span>
+            <div class="drop-zone" data-ans="куполът"></div>
+        </div>
+
+        <div class="task-box">
+            <span>3. Какво се съхранява в криптата под храма?</span>
+            <div class="drop-zone" data-ans="икони"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Народно събрание</b><br>4. Какъв е надписът върху сградата?</span>
+            <div class="drop-zone" data-ans="Съединението прави силата"></div>
+        </div>
+
+        <div class="task-box">
+            <span>5. Кой архитект я проектира?</span>
+            <div class="drop-zone" data-ans="Константин Йованович"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Паметник на царя освободител</b><br>6. Кой е скулпторът на паметника?</span>
+            <div class="drop-zone" data-ans="Арнолдо Дзоки"></div>
+        </div>
+
+        <div class="task-box">
+            <span>7. Коя година е открит?</span>
+            <div class="drop-zone" data-ans="1907"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Софийски университет</b><br>8. Как се казват двете статуи пред входа?</span>
+            <div class="drop-zone" data-ans="Евлоги и Христо Георгиеви"></div>
+        </div>
+
+        <div class="task-box">
+            <span>9. Коя е годината на основаването на университета?</span>
+            <div class="drop-zone" data-ans="1888"></div>
+        </div>
+
+        <h2 class="section-title">Маршрут 2: Древната Сердика</h2>
+	<div class="photo-gallery">
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="Западна порта.jpg" alt="Западна порта">
+                    Западна порта
+                </div>
+                <div class="photo-caption">Древна Сердика</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="serdika.jpg" alt="Сердика">
+                    Сердика
+                </div>
+                <div class="photo-caption">Сердика</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="Сердика.jpg" alt="Сердика">
+                    Сердика
+                </div>
+                <div class="photo-caption">Античната крепост Сердика</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="Античен културно-комуникационен комплекс.jpg" alt="Античен културно-комуникационен комплекс">
+                    Античен културно-комуникационен комплекс"
+                </div>
+                <div class="photo-caption">Античен културно-комуникационен комплекс</div>
+            </div>
+        </div>
+
+        <div class="word-bank" id="bank-treasure2"></div>
+
+        <div class="task-box">
+            <span><b>Ротонда "Св. Георги"</b><br>10. От кое столетие е църквата?</span>
+            <div class="drop-zone" data-ans="4-то"></div>
+        </div>
+
+        <div class="task-box">
+            <span>11. Какво се пази под стъклените плочи около нея?</span>
+            <div class="drop-zone" data-ans="Римски останки"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Археологически музей</b><br>12. Какво е било предназначението на сградата през османския период?</span>
+            <div class="drop-zone" data-ans="Джамия"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>ЦУМ и римски реликви</b><br>13. Коя древна римска улица минава точно под тази зона?</span>
+            <div class="drop-zone" data-ans="Виа Диагоналис"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Античен комплекс "Сердика"</b><br>14. Как се е наричала София през римско време?</span>
+            <div class="drop-zone" data-ans="Сердика"></div>
+        </div>
+
+        <div class="task-box">
+            <span>15. Коя римска императрица е изобразена в мозайките?</span>
+            <div class="drop-zone" data-ans="Юстиниана"></div>
+        </div>
+
+        <h2 class="section-title">Маршрут 3: Културното наследство</h2>
+
+        <div class="word-bank" id="bank-treasure3"></div>
+
+        <div class="task-box">
+            <span><b>Баня баши джамия</b><br>16. Коя година е построена?</span>
+            <div class="drop-zone" data-ans="1566"></div>
+        </div>
+
+        <div class="task-box">
+            <span>17. Кой е архитектът?</span>
+            <div class="drop-zone" data-ans="Синан"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Централна минерална баня</b><br>18. Колко градуса е минералната вода, която извира отпред?</span>
+            <div class="drop-zone" data-ans="46"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Църква "Св. Неделя"</b><br>19. Кога е извършен атентатът при "Св. Неделя"?</span>
+            <div class="drop-zone" data-ans="1925"></div>
+        </div>
+
+        <div class="task-box">
+            <span>20. Какво представлява самата църква според архитектурен стил?</span>
+            <div class="drop-zone" data-ans="Кръстокуполна"></div>
+        </div>
+
+        <h2 class="section-title">Маршрут 4: Съвременна София</h2>
+	<div class="photo-gallery">
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="НДК.jpg" alt="НДК">
+                   НДК
+                </div>
+                <div class="photo-caption">НДК</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="1300.jpg" alt="ПАМЕТНИК „1300 ГОДИНИ БЪЛГАРИЯ” ">
+                    ПАМЕТНИК „1300 ГОДИНИ БЪЛГАРИЯ” 
+                </div>
+                <div class="photo-caption">ПАМЕТНИК „1300 ГОДИНИ БЪЛГАРИЯ” </div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="Св. София.jpg" alt="Св. София">
+                   Св. София
+                </div>
+                <div class="photo-caption">Св. София</div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="natsionalen_istoricheski_muzey.jpg" alt="Национален исторически музей София">
+                    Национален исторически музей"
+                </div>
+                <div class="photo-caption">Национален исторически музей</div>
+            </div>
+        </div>
+
+        <div class="word-bank" id="bank-treasure4"></div>
+
+        <div class="task-box">
+            <span><b>НДК</b><br>21. Коя година е построен НДК?</span>
+            <div class="drop-zone" data-ans="1981"></div>
+        </div>
+
+        <div class="task-box">
+            <span>22. Колко фонтана има пред НДК?</span>
+            <div class="drop-zone" data-ans="300"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Паметник "1300 години България"</b><br>23. Какво символизира паметникът?</span>
+            <div class="drop-zone" data-ans="Българската история"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Златно съкровище</b><br>24. В кой музей се намира златното съкровище от Панагюрище?</span>
+            <div class="drop-zone" data-ans="Археологически музей"></div>
+        </div>
+
+        <h2 class="section-title">Маршрут 5: Архитектурни символи</h2>
+
+        <div class="word-bank" id="bank-treasure5"></div>
+
+        <div class="task-box">
+            <span><b>Съдебна палата</b><br>25. Колко лъва има на фасадата?</span>
+            <div class="drop-zone" data-ans="4"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>БНБ</b><br>26. Какво е било първоначалното предназначение на сградата?</span>
+            <div class="drop-zone" data-ans="Народно събрание"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Най-стара църква</b><br>27. Коя е най-старата църква в София, действаща и днес?</span>
+            <div class="drop-zone" data-ans="Св. Георги"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Римски терми</b><br>28. Къде в София се намират запазените римски терми?</span>
+            <div class="drop-zone" data-ans="Зад Президентството"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Парк върху гробище</b><br>29. Кой парк е създаден върху старото турско гробище?</span>
+            <div class="drop-zone" data-ans="Борисова градина"></div>
+        </div>
+
+        <h2 class="section-title">Маршрут 6: Рекорди и символи</h2>
+
+        <div class="word-bank" id="bank-treasure6"></div>
+
+        <div class="task-box">
+            <span><b>Небостъргач</b><br>30. Кой е най-високият небостъргач в София към 2024 г.?</span>
+            <div class="drop-zone" data-ans="Capital Fort"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Статуя "Св. София"</b><br>31. Колко метра е статуята?</span>
+            <div class="drop-zone" data-ans="8"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Емблема</b><br>32. Какво е изобразено на емблемата на София?</span>
+            <div class="drop-zone" data-ans="Св. София"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Столица</b><br>33. В коя година София става столица на България?</span>
+            <div class="drop-zone" data-ans="1879"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Централна баня</b><br>34. Кой е архитектът на централната минерална баня?</span>
+            <div class="drop-zone" data-ans="Петко Момчилов"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Народен театър</b><br>35. Колко медальона има на фасадата?</span>
+            <div class="drop-zone" data-ans="7"></div>
+        </div>
+
+        <h2 class="section-title">Маршрут 7: Паркове и природа</h2>
+
+        <div class="word-bank" id="bank-treasure7"></div>
+
+        <div class="task-box">
+            <span><b>Парк на принцеса</b><br>36. Кой парк е кръстен на германска принцеса?</span>
+            <div class="drop-zone" data-ans="Борисова градина"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Най-дълга улица</b><br>37. Коя е най-дългата улица в София?</span>
+            <div class="drop-zone" data-ans="Цариградско шосе"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Витоша</b><br>38. Кой е най-високият връх във Витоша?</span>
+            <div class="drop-zone" data-ans="Черни връх"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Южен парк</b><br>39. Колко езера има в южния парк?</span>
+            <div class="drop-zone" data-ans="4"></div>
+        </div>
+
+        <div class="task-box">
+            <span><b>Княжеска градина</b><br>40. Какво представлява княжеската градина днес?</span>
+            <div class="drop-zone" data-ans="Градска градина"></div>
+        </div>
+
+        <div class="curiosity-card" id="fact-treasure">
+            <b>🎊 Поздравления! Открихте софийското съкровище!</b><br>
+            <br>
+            София е градът, който пази тайни от хиляди години! От древната Сердика до съвременната столица – всеки камък тук разказва история.<br>
+            <br>
+            <b>🗺️ Знаете ли, че...</b> София е един от най-старите градове в Европа! Тя е населявана непрекъснато от над 7000 години!<br>
+            <br>
+            <b>Честит 147-и рожден ден на 55. СУ "Петко Каравелов"!</b>
+        </div>
+    </div>
+
+    <div id="bio" class="content-section">
+        <div class="instruction-box">
+        <b>📚 Попълни биографията:</b><br>
+        Влачи думите и числата от банката по-долу и ги пускай на правилните места, за да научиш повече за живота на Петко Каравелов!
+    </div>
+
+    <div class="word-bank" id="bank-bio"></div>
+
+    <div class="bio-container">
+        <img src="petko_karavelov.jpg" alt="Петко Каравелов" class="bio-img">
+        
+        <h2 class="section-title">Ранен живот и произход</h2>
+        <p>
+            Петко <span class="drop-zone" data-ans="Стойчов"></span> Каравелов е велик български <span class="drop-zone" data-ans="политик"></span>, един от водачите на <span class="drop-zone" data-ans="Либералната"></span> партия. 
+            Той е роден на <span class="drop-zone" data-ans="5"></span> април <span class="drop-zone" data-ans="1843"></span> г. в <span class="drop-zone" data-ans="Копривщица"></span>. 
+        </p>
+        <p>
+            Петко е по-малкият брат на писателя и революционер <span class="drop-zone" data-ans="Любен"></span> Каравелов. 
+            Семейството на Стойчо и Неделя Каравелови има <span class="drop-zone" data-ans="7"></span> деца – <span class="drop-zone" data-ans="4"></span> момчета (Любен, Христо, Петко и Рали) и <span class="drop-zone" data-ans="3"></span> момичета (Рада, Велика и Мария).
+        </p>
+
+        <h2 class="section-title">Образование</h2>
+        <p>
+            Петко Каравелов учи първо в Копривщица при <span class="drop-zone" data-ans="Найден Геров"></span>, после в гръцко училище в Енос.
+            През 1859 г. заминава за <span class="drop-zone" data-ans="Москва"></span>, където завършва <span class="drop-zone" data-ans="Правен"></span> факултет на Московския университет през <span class="drop-zone" data-ans="1869"></span> г.
+        </p>
+
+        <h2 class="section-title">Политическа кариера</h2>
+        <p>
+            През 1878 г. участва активно в изработването на <span class="drop-zone" data-ans="Търновската"></span> конституция, приета през <span class="drop-zone" data-ans="1879"></span> г. 
+            Избиран е <span class="drop-zone" data-ans="4"></span> пъти за министър-председател на България.
+        </p>
+        <p>
+            При втория му мандат през <span class="drop-zone" data-ans="1885"></span> г. се извършва <span class="drop-zone" data-ans="Съединението"></span> на Княжество България и Източна Румелия. 
+            Това е най-голямото му политическо постижение.
+        </p>
+
+        <h2 class="section-title">Държавник и реформатор</h2>
+        <p>
+            Като министър на <span class="drop-zone" data-ans="финансите"></span>, той създава важни <span class="drop-zone" data-ans="финансови"></span> закони. 
+            Въвежда закона за <span class="drop-zone" data-ans="Народната банка"></span>, който я превръща в държавно кредитно учреждение.
+        </p>
+        <p>
+            Той е изключително <span class="drop-zone" data-ans="честен"></span> държавник. 
+            През <span class="drop-zone" data-ans="1896"></span> г. основава <span class="drop-zone" data-ans="Демократическата"></span> партия.
+        </p>
+
+        <h2 class="section-title">Последни години</h2>
+        <p>
+            Петко Каравелов умира на <span class="drop-zone" data-ans="24"></span> януари <span class="drop-zone" data-ans="1903"></span> г. на <span class="drop-zone" data-ans="59"></span> години в София. 
+            Погребан е в двора на църквата <span class="drop-zone" data-ans="Св. Седмочисленици"></span>.
+        </p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-year">Семейство:</span> Петко Каравелов и съпругата му Екатерина имат 3 дъщери – Рада (умира от скарлатина на 2 години), Виола и Лора.
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">Наследство:</span> Дъщеря му Лора Каравелова е съпруга на големия български поет Пейо Яворов.
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">Памет:</span> 55. СУ в София носи неговото име от основаването си през 1879 г.
+            </div>
+        </div>
+    </div>
+
+    <div class="curiosity-card" id="fact-bio">
+        <b>🎊 Честит празник!</b><br>
+        <br>
+        <i>"Най-добрият лек за повечето злини е свободата"</i> – Петко Каравелов<br>
+        <br>
+        <b>🏛️ Знаете ли, че...</b> Според финансиста Атанас Буров, Петко Каравелов е единственият български политик, който не е откраднал дори и стотинка от държавната хазна! Той е бил изключително честен и принципен държавник.<br>
+        <br>
+        <b>Честит 147-и рожден ден на 55. СУ „Петко Каравелов"!</b>
+    </div>
+</div>
+
+<script>
+    const allData = {
+        n1: ["7", "20", "36", "25", "30"],
+        n2: ["35", "25", "36", "24", "2"],
+        n3: ["30", "8", "147", "24", "36"],
+        sofia1: ["1912", "Константин Йованович", "икони", "Евлоги и Христо Георгиеви", "1888"],
+        sofia2: ["4-ти", "Сердика", "Джамия", "Римски останки"],
+        sofia3: ["1566", "46", "1925", "Петко Момчилов", "1879"],
+        treasure1: ["1912", "куполът", "икони", "Съединението прави силата", "Константин Йованович", "Арнолдо Дзоки", "1907", "Евлоги и Христо Георгиеви", "1888"],
+        treasure2: ["4-то", "Римски останки", "Джамия", "Виа Диагоналис", "Сердика", "Юстиниана"],
+        treasure3: ["1566", "Синан", "46", "1925", "Кръстокуполна"],
+        treasure4: ["1981", "300", "Българската история", "Археологически музей"],
+        treasure5: ["4", "Народно събрание", "Св. Георги", "Зад Президентството", "Борисова градина"],
+        treasure6: ["Capital Fort", "8", "Св. София", "1879", "Петко Момчилов", "7"],
+        treasure7: ["Борисова градина", "Цариградско шосе", "Черни връх", "4", "Градска градина"],
+        bio: [
+            "Стойчов", "политик", "Либералната", "5", "1843", "Копривщица",
+            "Любен", "7", "4", "3", "Найден Геров", "Москва", "Правен", "1869",
+            "Търновската", "1879", "4", "1885", "Съединението",
+            "финансите", "финансови", "Народната банка", "честен", "1896", "Демократическата",
+            "24", "1903", "59", "Св. Седмочисленици"
+        ]
+    };
+
+    function openTab(id) {
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function init() {
+        ['n1', 'n2', 'n3', 'sofia1', 'sofia2', 'sofia3', 'treasure1', 'treasure2', 'treasure3', 'treasure4', 'treasure5', 'treasure6', 'treasure7', 'bio'].forEach(key => {
+            const bank = document.getElementById('bank-' + key);
+            if (!bank) return;
+            
+            const items = [...new Set(allData[key])];
+            
+            // Разбъркай елементите
+            items.sort(() => Math.random() - 0.5).forEach(txt => {
+                const div = document.createElement('div');
+                div.className = 'draggable';
+                div.textContent = txt;
+                div.draggable = true;
+                div.addEventListener('dragstart', e => {
+                    e.dataTransfer.setData('text', txt);
+                    e.target.id = "dragging-now";
+                });
+                bank.appendChild(div);
+            });
+        });
+
+        // Настрой drop zones
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.addEventListener('dragover', e => e.preventDefault());
+            zone.addEventListener('drop', e => {
+                const val = e.dataTransfer.getData('text');
+                if (val === zone.dataset.ans) {
+                    zone.textContent = val;
+                    zone.classList.add('correct');
+                    const dragEl = document.getElementById("dragging-now");
+                    if (dragEl) dragEl.style.visibility = "hidden";
+                    checkWin();
+                }
+                const dragging = document.getElementById("dragging-now");
+                if (dragging) dragging.id = "";
+            });
+        });
+    }
+
+    function checkWin() {
+        const activeSec = document.querySelector('.content-section.active');
+        const zones = activeSec.querySelectorAll('.drop-zone');
+        const filled = activeSec.querySelectorAll('.drop-zone.correct');
+        
+        if (zones.length === filled.length) {
+            const card = activeSec.querySelector('.curiosity-card');
+            if (card) {
+                card.style.display = 'block';
+                card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+    }
+
+    init();
+</script>
+</body>
+</html>
